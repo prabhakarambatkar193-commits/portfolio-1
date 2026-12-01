@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Catalog — Event Delegation & Modal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="catalog-app" id="catalog-container">
+    <header class="catalog-header">
+      <h1>Product Catalog</h1>
+      <p class="subtitle">Filter by category or inspect item details</p>
+
+      <!-- Delegated Category Filter Controls -->
+      <nav class="filter-bar" aria-label="Product categories">
+        <button type="button" class="filter-btn active" data-category="all">All</button>
+        <button type="button" class="filter-btn" data-category="electronics">Electronics</button>
+        <button type="button" class="filter-btn" data-category="accessories">Accessories</button>
+        <button type="button" class="filter-btn" data-category="home">Home</button>
+      </nav>
+    </header>
+
+    <!-- Product Grid (populated & filtered via JS) -->
+    <section class="product-grid" id="product-grid" aria-live="polite"></section>
+  </main>
+
+  <!-- Product Details Modal -->
+  <div class="modal-backdrop" id="product-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close modal">&times;</button>
+      <div class="modal-body">
+        <span class="modal-category" id="modal-category"></span>
+        <h2 class="modal-title" id="modal-title"></h2>
+        <p class="modal-price" id="modal-price"></p>
+        <p class="modal-description" id="modal-description"></p>
+        <ul class="modal-specs" id="modal-specs"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
